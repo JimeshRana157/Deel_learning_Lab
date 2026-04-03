@@ -1,1 +1,66 @@
 ID:-202511061
+
+# IT549 Deep Learning Lab 4: Object Detection Evolution
+
+## Overview
+This repository contains a Colab notebook for IT549 Lab Assignment 4: **Object Detection Evolution — From R-CNN to YOLO**. The lab uses the Kaggle dataset **Fruit Images for Object Detection** (apple, banana, orange), and demonstrates:
+
+- Pascal VOC XML parsing and data visualization
+- Intersection over Union (IoU) computation
+- Selective Search region proposals (R-CNN concept)
+- Fast R-CNN / Faster R-CNN training pattern with PyTorch and torchvision
+- YOLO / Ultralytics inference flow
+
+## Dataset
+Dataset source: [Kaggle – mbkinaci/fruit-images-for-object-detection](https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection/data)
+
+Expected directory structure (Google Drive):
+
+```
+MyDrive/
+  data/
+    train/
+      apple_1.jpg
+      apple_1.xml
+      ...
+    test/
+      apple_77.jpg
+      apple_77.xml
+      ...
+```
+
+## Notebook: `202511061_LAB4_.ipynb`
+Key sections:
+
+1. Environment setup
+   - Mount Google Drive (`drive.mount('/content/drive')`)
+   - Install dependencies: `ultralytics`, `opencv-contrib-python`, `pyyaml`, `numpy`
+2. Imports and device check
+   - `torch`, `torchvision`, `opencv` etc.
+3. Dataset configuration
+   - `DATASET_ROOT`, `TRAIN_DIR`, `TEST_DIR`
+   - class mapping `apple`, `banana`, `orange`
+4. Ground truth visualization
+   - Parse Pascal VOC XML
+   - Draw bounding boxes on one random sample image
+5. Task 1: IoU implementation
+   - `compute_iou(box_a, box_b)`
+6. Task 2: Selective Search (R-CNN candidate proposals)
+   - (implementation continues in notebook)
+
+## How to run
+
+1. Open notebook in Google Colab.
+2. Set runtime type to `GPU` (T4 recommended for free-tier).
+3. Ensure dataset is mounted from Google Drive.
+4. Execute cells sequentially.
+
+## Functions included
+- `get_label_path(img_path)`
+- `parse_voc_xml(label_path, name_to_id)`
+- `draw_boxes_on_image(img_bgr, boxes, class_names, class_colors)`
+- `compute_iou(box_a, box_b)`
+
+## Notes
+- The notebook includes full end-to-end lab narrative and output debugging printouts.
+- The next steps in the notebook likely include generating region proposals, training Faster R-CNN, and performing YOLO inference.
